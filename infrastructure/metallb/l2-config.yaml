@@ -1,0 +1,52 @@
+﻿---
+# 1. Pool par défaut pour la Production (VLAN 10 sur eth1)
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: vlan10-prod-pool
+  namespace: metallb-system
+spec:
+  addresses:
+    - 10.10.10.200-10.10.10.220
+  autoAssign: true
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: vlan10-l2-adv
+  namespace: metallb-system
+spec:
+  ipAddressPools:
+    - vlan10-prod-pool
+  interfaces:
+    - eth1
+  nodeSelectors:
+    - matchExpressions:
+        - key: node-role.kubernetes.io/control-plane
+          operator: DoesNotExist
+---
+# 2. Pool isolé pour l'Administration / Out-of-Band (VLAN 99 sur eth0)
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: vlan99-oob-pool
+  namespace: metallb-system
+spec:
+  addresses:
+    - 10.10.99.200-10.10.99.210
+  autoAssign: false
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: vlan99-l2-adv
+  namespace: metallb-system
+spec:
+  ipAddressPools:
+    - vlan99-oob-pool
+  interfaces:
+    - eth0
+  nodeSelectors:
+    - matchExpressions:
+        - key: node-role.kubernetes.io/control-plane
+          operator: DoesNotExist

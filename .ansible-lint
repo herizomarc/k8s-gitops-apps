@@ -1,0 +1,13 @@
+---
+profile: production
+
+# Allow long lines (e.g., URLs, kubectl/helm commands)
+skip_list:
+  - yaml[line-length]
+
+# Exclude non-Ansible YAML files (Kubernetes manifests, Helm charts, etc.)
+exclude_paths:
+  - .git/
+  - charts/
+  - manifests/
+  - apps/
