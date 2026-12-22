@@ -1,0 +1,15 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Ansible local caches & lint
+.ansible/
+.ansible-lint
+
+# Local Secrets & Temporary Manifests
+*.secret.yaml
+*.local.yaml
+.env

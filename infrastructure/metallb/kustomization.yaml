@@ -2,5 +2,5 @@
 kind: Kustomization
 
 resources:
-  - https://githubusercontent.com
+  - https://raw.githubusercontent.com/metallb/metallb/v0.16.2/config/manifests/metallb-native.yaml
   - l2-config.yaml
